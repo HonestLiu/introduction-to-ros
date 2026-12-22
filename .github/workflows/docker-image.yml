@@ -135,7 +135,9 @@ jobs:
         run: |
           docker buildx imagetools create \
             $(jq -cr '.tags | map("--tag " + .) | join(" ")' <<< "${DOCKER_METADATA_OUTPUT_JSON}") \
-            $(printf '${IMAGE}@sha256:%s ' *)
+            $(printf "${IMAGE}@sha256:%s " *)
 
       - name: Inspect final image
-        run: docker buildx imagetools inspect "${IMAGE}:latest"
+        run: |
+          first_tag=$(jq -r '.tags[0]' <<< "${DOCKER_METADATA_OUTPUT_JSON}")
+          docker buildx imagetools inspect "${first_tag}"
