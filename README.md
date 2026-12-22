@@ -15,7 +15,17 @@ Before you start, install the following programs on your computer:
  * (Windows) [WSL 2](https://learn.microsoft.com/en-us/windows/wsl/install)
  * [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
-### Build Docker Image
+### Download Prebuilt Image (Recommended)
+
+GitHub Actions publishes a multi-architecture image for `linux/amd64` and `linux/arm64` to GitHub Container Registry:
+
+```sh
+docker pull ghcr.io/honestliu/introduction-to-ros:latest
+```
+
+Replace `env-ros2` with `ghcr.io/honestliu/introduction-to-ros:latest` in the `docker run` command below when using the prebuilt image. You can also trigger a rebuild from **Actions → Build and publish Docker image → Run workflow** in your fork.
+
+### Build Docker Image Locally (Alternative)
 
 From this directory, build the image (this will take some time):
 
